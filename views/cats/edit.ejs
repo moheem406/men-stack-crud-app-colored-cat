@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Edit <%= cat.name %></title>
+</head>
+<body>
+ <%- include('../partials/nav') %>
+ <h1>Edit <%= cat.name %></h1>
+ <form action="/cats/<%= cat._id %>?_method=PUT" method="POST">
+ <div>
+ <label for="name">Cat Name:</label>
+ <input type="text" name="name" id="name" value="<%= cat.name %>" required />
+ </div>
+ <div>
+ <label for="color">Fur Color:</label>
+ <input type="text" name="color" id="color" value="<%= cat.color %>" required />
+ </div>
+ 
+ <div>
+   <label for="image">Photo URL:</label>
+   <input type="url" name="image" id="image" placeholder="https://example.com" />
+ </div>
+ <div>
+ <label for="description">Description:</label><br />
+ <textarea name="description" id="description" rows="4" cols="40" required><%=
+cat.description %></textarea>
+ </div>
+ <div>
+ <label for="isAdopted">Is Adopted?</label>
+ <input type="checkbox" name="isAdopted" id="isAdopted" <%= cat.isAdopted ? 'checked' :
+'' %> />
+ </div>
+ <button type="submit">Update Cat</button>
+ </form>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* public/style.css */
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+  background: #f8faf5;
+  color: #26382a;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #cad8c6;
+}
+
+a {
+  color: #28613d;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.hero {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+input[type="text"], input[type="url"], button {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #cad8c6;
+  border-radius: 6px;
+}
+
+button {
+  background: #28613d;
+  color: white;
+  cursor: pointer;
+}
+.delete-button {
+  background: #a33131;
+}

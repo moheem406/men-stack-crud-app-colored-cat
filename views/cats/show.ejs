@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title><%= cat.name %></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <%- include('../partials/nav') %>
+ <h1><%= cat.name %></h1>
+ <% if (cat.image) { %>
+  <img src="<%= cat.image %>" alt="Photo of <%= cat.name %>" width="300" />
+<% } %>
+ <p><strong>Color:</strong> <%= cat.color %></p>
+ <p><strong>Description:</strong> <%= cat.description %></p>
+ <p><strong>Status:</strong> <%= cat.isAdopted ? 'Already Adopted!' : 'Looking for a Home!'
+%></p>
+ <a href="/cats/<%= cat._id %>/edit">Edit <%= cat.name %></a>
+ <form action="/cats/<%= cat._id %>?_method=DELETE" method="POST">
+ <button type="submit">Delete <%= cat.name %></button>
+ </form>
+</body>
+</html>

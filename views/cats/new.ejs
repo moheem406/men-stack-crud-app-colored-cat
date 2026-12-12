@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Add a New Cat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <%- include('../partials/nav') %>
+ <h1>Add a New Cat</h1>
+ <form action="/cats" method="POST">
+ <div>
+ <label for="name">Cat Name:</label>
+ <input type="text" name="name" id="name" required />
+ </div>
+ <br>
+ <div>
+ <label for="color">Fur Color:</label>
+ <input type="text" name="color" id="color" placeholder="e.g., Orange Tabby, Tuxedo" />
+ </div>
+ <br>
+<div>
+  <label for="image">Photo URL:</label>
+  <input type="url" name="image" id="image" placeholder="https://example.com" />
+</div>
+<br>
+ <div>
+ <label for="description">Description:</label><br />
+ <textarea name="description" id="description" rows="4" cols="40" required></textarea>
+ </div>
+ <div>
+ <label for="isAdopted">Is Adopted?</label>
+ <input type="checkbox" name="isAdopted" id="isAdopted" />
+ </div>
+ <button type="submit">Add Cat</button>
+ </form>
+ <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG15A-BRp1eoP5Azl81cyl9S1XqyV-lNx4L19AMwWWog&s=10" alt="A cute colored cat"
+
+</body>
+</html>

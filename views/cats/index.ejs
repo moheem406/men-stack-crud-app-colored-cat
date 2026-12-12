@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>All Cats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <%- include('../partials/nav') %>
+ <h1>All Cats</h1>
+ <ul>
+ <% cats.forEach(cat => { %>
+ <li>
+ <a href="/cats/<%= cat._id %>">
+ <strong><%= cat.name %></strong> (<%= cat.color %>)
+ </a>
+ <% if (cat.image) { %>
+        <img src="<%= cat.image %>" alt="<%= cat.name %>" width="80" />
+      <% } %>
+ - <%= cat.isAdopted ? 'Adopted' : 'Available' %>
+ </li>
+ <% }) %>
+ </ul>
+</body>
+</html>
